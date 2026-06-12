@@ -1,0 +1,269 @@
+:root {
+    --primary-color: #00ff00;
+    --secondary-color: #ff00ff;
+    --bg-color: #000;
+    --card-bg: #111;
+    --text-color: #fff;
+    --pixel-border: 4px solid #fff;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'VT323', monospace;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 1. Header Responsive */
+header {
+    background-color: #111;
+    border-bottom: var(--pixel-border);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+.btn-destacado {
+    background-color: var(--primary-color);
+    color: #000;
+    padding: 5px 15px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #005500;
+}
+
+.btn-destacado:active {
+    box-shadow: 0px 0px 0px;
+    transform: translate(4px, 4px);
+}
+
+/* Menú Hamburguesa para Móvil */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+}
+
+/* 2. Banner Principal (Hero) */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Gemini_Generated_Image_bccz4kbccz4kbccz.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom: var(--pixel-border);
+}
+
+.hero h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2rem;
+    color: var(--primary-color);
+    text-shadow: 4px 4px #000;
+    margin: 0 0 20px 0;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    background-color: var(--secondary-color);
+    color: #fff;
+    padding: 15px 30px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 6px 6px 0px #550055;
+}
+
+/* 3. Dashboard (Original) */
+.dashboard-section {
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dashboard-section h2.section-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.card {
+    border: 4px solid #fff;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: var(--card-bg);
+    transition: all 0.2s;
+    box-shadow: 8px 8px 0px #333;
+}
+
+.card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0px var(--hover-color);
+    border-color: var(--hover-color);
+    color: var(--hover-color);
+}
+
+.mate { --hover-color: #ff00ff; }
+.ingles { --hover-color: #00ffff; }
+.lengua { --hover-color: #ffff00; }
+.extra { --hover-color: #ff4500; }
+
+.card h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+.card span {
+    font-size: 2rem;
+}
+
+/* 4. Sección Multimedia */
+.multimedia {
+    padding: 50px 20px;
+    background-color: #080808;
+    border-top: var(--pixel-border);
+    border-bottom: var(--pixel-border);
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.gallery img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 5px 5px 0px var(--primary-color);
+    image-rendering: pixelated;
+}
+
+/* 5. Pie de Página */
+footer {
+    background-color: #111;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: var(--pixel-border);
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.devs {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.socials a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+/* Estilos Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #111;
+        padding: 20px;
+        border-bottom: var(--pixel-border);
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animaciones y Clases JS */
+.alt-theme {
+    --primary-color: #00ffff;
+    --secondary-color: #ffff00;
+    --bg-color: #1a1a2e;
+}
