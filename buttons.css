@@ -1,0 +1,376 @@
+/* 
+   ==========================================================================
+   ESTILOS GENERALES Y CONFIGURACIÓN DE PÁGINA (PERSONALIZACIÓN)
+   ==========================================================================
+   Aquí definimos las variables de diseño, importamos una tipografía premium de Google Fonts, 
+   y creamos un fondo oscuro moderno con un sutil gradiente radial para que los efectos resalten.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-dark: #090d16;             /* Fondo ultra oscuro */
+    --card-bg: #131a26;             /* Fondo de tarjetas individuales */
+    --text-primary: #f8fafc;        /* Texto principal blanco */
+    --text-secondary: #94a3b8;      /* Texto secundario gris */
+    
+    /* Paleta de colores vibrantes para cada botón hover */
+    --neon-color: #39ff14;          /* Verde neón eléctrico */
+    --fill-color: #ff007f;          /* Rosa magenta brillante */
+    --shake-color: #ff9f43;         /* Naranja cálido */
+    --flip-color: #00d2d3;          /* Turquesa cian */
+    --magnetic-color: #9b5de5;      /* Morado amatista */
+    --strobe-color: #ff0000;        /* Rojo estroboscópico brillante */
+    
+    /* Tipografía personalizada */
+    --font-main: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #090d16 100%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 
+   ==========================================================================
+   CONTENEDORES Y DISEÑO DE TARJETAS (CARDS)
+   ==========================================================================
+*/
+
+.header-section {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+.header-section h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #60a5fa, #f472b6, #fb7185);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.header-section p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Cuadrícula de efectos */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+/* Tarjeta para cada botón y su explicación técnica */
+.effect-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.effect-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+}
+
+/* Colores de acento superiores para identificar cada tarjeta */
+.card-neon::before { background: var(--neon-color); }
+.card-fill::before { background: var(--fill-color); }
+.card-shake::before { background: var(--shake-color); }
+.card-flip::before { background: var(--flip-color); }
+.card-magnetic::before { background: var(--magnetic-color); }
+.card-strobe::before { background: var(--strobe-color); }
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.card-description {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    width: 100%;
+}
+
+.card-description strong {
+    color: #60a5fa;
+}
+
+/* Estilo base común de los botones */
+.btn-effect {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid transparent;
+    color: #ffffff;
+    outline: none;
+    user-select: none;
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+
+/* 
+   ==========================================================================
+   EFECTO 1: NEON GLOW (BRILLO DE NEÓN)
+   ==========================================================================
+   Propiedades CSS clave: box-shadow, text-shadow, border, transition.
+   Cómo funciona: Al pasar el mouse, aplicamos múltiples sombras apiladas (box-shadow)
+   con diferentes niveles de desenfoque (blur) para recrear un brillo luminoso realista.
+*/
+.btn-neon {
+    border-color: var(--neon-color);
+    color: var(--neon-color);
+}
+
+.btn-neon:hover {
+    background: var(--neon-color);
+    color: #000000;
+    box-shadow: 
+        0 0 10px var(--neon-color), 
+        0 0 30px var(--neon-color), 
+        0 0 60px var(--neon-color);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+
+/* 
+   ==========================================================================
+   EFECTO 2: COLOR FILL (RELLENO DE COLOR DINÁMICO)
+   ==========================================================================
+   Propiedades CSS clave: position: relative, overflow: hidden, pseudo-elemento ::before,
+   transform: scaleX / translate, z-index, transition.
+   Cómo funciona: El botón tiene un pseudo-elemento oculto (ancho 0 o fuera de límites). 
+   Al hacer hover, este se expande suavemente de izquierda a derecha cubriendo el fondo.
+*/
+.btn-fill {
+    border-color: var(--fill-color);
+    color: var(--fill-color);
+    overflow: hidden; /* Oculta el excedente de la animación de fondo */
+    z-index: 1;
+}
+
+.btn-fill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--fill-color);
+    z-index: -1; /* Se sitúa detrás del texto del botón */
+    transform: scaleX(0); /* Inicialmente encogido a lo ancho */
+    transform-origin: left; /* La transformación nace de la izquierda */
+    transition: transform 0.4s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.btn-fill:hover {
+    color: #ffffff;
+}
+
+.btn-fill:hover::before {
+    transform: scaleX(1); /* Expande el fondo al 100% de ancho */
+}
+
+
+/* 
+   ==========================================================================
+   EFECTO 3: SHAKE (SACUDIDA VIBRANTE)
+   ==========================================================================
+   Propiedades CSS clave: @keyframes, animation, transform: translateX / rotate.
+   Cómo funciona: Se asocia una animación continua corta que realiza pequeños desplazamientos
+   e inclinaciones en el eje X para simular vibración al pasar el puntero.
+*/
+.btn-shake {
+    border-color: var(--shake-color);
+    color: var(--shake-color);
+}
+
+.btn-shake:hover {
+    background: var(--shake-color);
+    color: #000000;
+    /* Ejecuta la animación infinita de sacudida */
+    animation: shakeEffect 0.35s infinite linear;
+}
+
+@keyframes shakeEffect {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-3px, 1px) rotate(-1.5deg); }
+    30% { transform: translate(3px, -1px) rotate(1.5deg); }
+    45% { transform: translate(-3px, -1px) rotate(-1deg); }
+    60% { transform: translate(3px, 1px) rotate(1deg); }
+    75% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+    90% { transform: translate(2px, -1px) rotate(0.5deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+
+/* 
+   ==========================================================================
+   EFECTO 4: FLIP (GIRO 3D TRIDIMENSIONAL)
+   ==========================================================================
+   Propiedades CSS clave: perspective, transform-style, backface-visibility, transform: rotateY.
+   Cómo funciona: Le damos perspectiva 3D al botón. Al hover, el botón gira sobre su eje vertical Y 
+   revelando un cambio fluido en su ángulo y un sombreado suave de proyección.
+*/
+.btn-flip-container {
+    perspective: 1000px; /* Crea el espacio de perspectiva 3D */
+}
+
+.btn-flip {
+    border-color: var(--flip-color);
+    color: var(--flip-color);
+    transform-style: preserve-3d; /* Permite elementos hijos en plano 3D */
+}
+
+.btn-flip:hover {
+    background: var(--flip-color);
+    color: #000000;
+    /* Gira el botón 180 grados sobre el eje Y */
+    transform: rotateY(180deg);
+    box-shadow: 0 10px 20px rgba(0, 210, 211, 0.4);
+}
+
+
+/* 
+   ==========================================================================
+   EFECTO 5: MAGNETIC (EFECTO MAGNÉTICO / ATRACCIÓN)
+   ==========================================================================
+   Propiedades CSS clave: transition, transform: translateY / scale, box-shadow.
+   Cómo funciona: Recrea la sensación de "atracción magnética" mediante una transición 
+   elástica y progresiva (cubic-bezier) que desplaza el botón hacia arriba y aumenta su tamaño.
+*/
+.btn-magnetic {
+    border-color: var(--magnetic-color);
+    color: var(--magnetic-color);
+    /* Transición elástica y elástica para simular magnetismo */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-magnetic:hover {
+    background: var(--magnetic-color);
+    color: #ffffff;
+    /* Simula la fuerza de atracción elevándose y expandiéndose ligeramente */
+    transform: scale(1.1) translateY(-6px);
+    box-shadow: 0 15px 25px rgba(155, 93, 229, 0.45);
+}
+
+
+/* 
+   ==========================================================================
+   EFECTO 6: STROBE (DESTELLO ESTROBOSCÓPICO)
+   ==========================================================================
+   Propiedades CSS clave: @keyframes, animation, filter: brightness.
+   Cómo funciona: Una animación de destellos periódica ultra-rápida (0.15s) que conmuta la luminosidad,
+   el color de fondo y las sombras, creando el característico efecto estroboscópico de discoteca.
+*/
+.btn-strobe {
+    border-color: var(--strobe-color);
+    color: var(--strobe-color);
+}
+
+.btn-strobe:hover {
+    color: #ffffff;
+    /* Ejecuta una animación ultrarrápida infinita de brillo estroboscópico */
+    animation: strobeEffect 0.15s infinite alternate;
+}
+
+@keyframes strobeEffect {
+    0% {
+        background: var(--strobe-color);
+        box-shadow: 0 0 5px var(--strobe-color);
+        filter: brightness(1);
+    }
+    100% {
+        background: #ff6b6b;
+        box-shadow: 0 0 25px #ff6b6b, 0 0 45px var(--strobe-color);
+        filter: brightness(1.75);
+    }
+}
+
+
+/* 
+   ==========================================================================
+   TARJETA FINAL DE AUTOR (CREDITOS Y FIRMA)
+   ==========================================================================
+*/
+
+.footer-author {
+    margin-top: 20px;
+    padding: 25px;
+    background: var(--card-bg);
+    border: 2px solid #3b82f6;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.footer-author h2 {
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.footer-author p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.footer-author .author-name {
+    color: #60a5fa;
+    font-weight: 600;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación e Implementación: Efectos Hover CSS de Botones</title>
+    <!-- Vinculación del archivo CSS externo que contiene las animaciones y comentarios -->
+    <link rel="stylesheet" href="buttons.css">
+</head>
+<body>
+
+    <!-- Sección de Cabecera con título e introducción general -->
+    <header class="header-section">
+        <h1>Efectos de Botones con CSS</h1>
+        <p>
+            Investigación y recreación de seis efectos visuales dinámicos para botones utilizando CSS moderno. 
+            Pasa el puntero sobre cada botón para activar el efecto y lee la descripción para comprender su funcionamiento interno.
+        </p>
+    </header>
+
+    <!-- Contenedor principal de tarjetas de efectos -->
+    <main class="grid-container">
+
+        <!-- 1. NEON GLOW -->
+        <article class="effect-card card-neon">
+            <h2 class="card-title">1. Neon Glow</h2>
+            <p class="card-description">
+                <strong>Propiedades:</strong> <code>box-shadow</code>, <code>text-shadow</code>, <code>border</code>, <code>transition</code>.<br><br>
+                <strong>Funcionamiento:</strong> Crea una intensa aura de luz fluorescente alrededor del botón combinando múltiples sombras concurrentes en capas con desenfoque progresivo.
+            </p>
+            <button class="btn-effect btn-neon">Neon Glow</button>
+        </article>
+
+        <!-- 2. COLOR FILL -->
+        <article class="effect-card card-fill">
+            <h2 class="card-title">2. Color Fill</h2>
+            <p class="card-description">
+                <strong>Propiedades:</strong> <code>::before</code>, <code>overflow</code>, <code>transform: scaleX()</code>, <code>z-index</code>.<br><br>
+                <strong>Funcionamiento:</strong> Desliza un fondo de color de un extremo al otro. Utiliza un pseudo-elemento con ancho inicial 0 que se expande horizontalmente al 100% de manera fluida.
+            </p>
+            <button class="btn-effect btn-fill">Color Fill</button>
+        </article>
+
+        <!-- 3. SHAKE -->
+        <article class="effect-card card-shake">
+            <h2 class="card-title">3. Shake</h2>
+            <p class="card-description">
+                <strong>Propiedades:</strong> <code>@keyframes</code>, <code>animation</code>, <code>transform: translate() rotate()</code>.<br><br>
+                <strong>Funcionamiento:</strong> Desencadena una sacudida vibrante continua. El keyframe realiza pequeños desplazamientos laterales rápidos e inclinaciones aleatorias por ciclo.
+            </p>
+            <button class="btn-effect btn-shake">Shake Button</button>
+        </article>
+
+        <!-- 4. FLIP -->
+        <article class="effect-card card-flip">
+            <h2 class="card-title">4. Flip (3D)</h2>
+            <p class="card-description">
+                <strong>Propiedades:</strong> <code>perspective</code>, <code>transform-style</code>, <code>transform: rotateY()</code>.<br><br>
+                <strong>Funcionamiento:</strong> Brinda una experiencia tridimensional interactiva. Al hover, el botón rota verticalmente 180° en un plano con profundidad física real.
+            </p>
+            <!-- Wrapper necesario para proveer la perspectiva 3D estable en CSS -->
+            <div class="btn-flip-container">
+                <button class="btn-effect btn-flip">Flip 3D</button>
+            </div>
+        </article>
+
+        <!-- 5. MAGNETIC -->
+        <article class="effect-card card-magnetic">
+            <h2 class="card-title">5. Magnetic</h2>
+            <p class="card-description">
+                <strong>Propiedades:</strong> <code>transform: scale() translateY()</code>, <code>cubic-bezier</code>, <code>transition</code>.<br><br>
+                <strong>Funcionamiento:</strong> Emula un tirón o atracción física. Se eleva y aumenta su escala de forma elástica mediante una curva de aceleración personalizada no lineal.
+            </p>
+            <button class="btn-effect btn-magnetic">Magnetic</button>
+        </article>
+
+        <!-- 6. STROBE -->
+        <article class="effect-card card-strobe">
+            <h2 class="card-title">6. Strobe</h2>
+            <p class="card-description">
+                <strong>Propiedades:</strong> <code>@keyframes</code>, <code>filter: brightness()</code>, <code>box-shadow</code>, <code>animation</code>.<br><br>
+                <strong>Funcionamiento:</strong> Al pasar el puntero, emite destellos ultrarrápidos alternando de forma continua la luminosidad, sombra y color a intervalos de 0.15 segundos.
+            </p>
+            <button class="btn-effect btn-strobe">Strobe Light</button>
+        </article>
+
+    </main>
+
+    <!-- Tarjeta elegante de Autor al final de la página -->
+    <footer class="footer-author">
+        <h2>Proyecto Realizado por:</h2>
+        <p class="author-name">Francisco de Jesús Melgar Meza</p>
+        <p style="margin-top: 8px; font-size: 0.85rem;">
+            Diseñado para demostrar la aplicación práctica de transiciones, animaciones y transformaciones 3D usando HTML semántico y CSS nativo y documentado.
+        </p>
+    </footer>
+
+</body>
+</html>
